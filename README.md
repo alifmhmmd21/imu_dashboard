@@ -19,7 +19,7 @@ A wireless IMU monitoring system that captures orientation, acceleration, and gy
 
 ## Hardware
 
-![Hardware Setup](hardware_setup.png)
+![Hardware Setup](/source/hardware_setup.png)
 *WITMotion WT61C-TTL connected to the Heltec LoRa 32 V2 sender board on a breadboard, with live gyroscope and orientation data shown on the OLED displays.*
 
 ### WITMotion WT61C-TTL
@@ -178,7 +178,7 @@ To find your COM port: open **Device Manager → Ports (COM & LPT)** and look fo
 | Stats Bar | Temperature, packet count, refresh rate (Hz), last update time, COM port |
 | Connection Status | Green pulsing dot = connected, red dot = disconnected |
 
-![IMU Live Dashboard](dashboard_view.png)
+![IMU Live Dashboard](/source/dashboard_view.png)
 *Live browser dashboard showing Roll/Pitch/Yaw, Accelerometer, and Gyroscope readings streamed in real time via LoRa and Flask-SocketIO.*
 
 ---
