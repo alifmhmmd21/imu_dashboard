@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IMU Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oxanium:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────── -->
+  <header>
+    <div class="title-block">
+      <h1>IMU Live Dashboard</h1>
+      <p>WT61C-TTL &nbsp;›&nbsp; Heltec LoRa 32 V2 &nbsp;›&nbsp; Flask + SocketIO</p>
+    </div>
+    <div class="status-block">
+      <div class="dot" id="dot"></div>
+      <span id="status-text">CONNECTING...</span>
+    </div>
+  </header>
+
+  <!-- ── Orientation ────────────────────────────── -->
+  <div class="grid-3">
+
+    <div class="card c-cyan">
+      <div class="card-label">Roll</div>
+      <div class="row">
+        <span class="row-key">X-axis</span>
+        <span>
+          <span class="row-val" id="roll">---</span>
+          <span class="row-unit">deg</span>
+        </span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="bar-roll"></div></div>
+    </div>
+
+    <div class="card c-cyan">
+      <div class="card-label">Pitch</div>
+      <div class="row">
+        <span class="row-key">Y-axis</span>
+        <span>
+          <span class="row-val" id="pitch">---</span>
+          <span class="row-unit">deg</span>
+        </span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="bar-pitch"></div></div>
+    </div>
+
+    <div class="card c-cyan">
+      <div class="card-label">Yaw</div>
+      <div class="row">
+        <span class="row-key">Z-axis</span>
+        <span>
+          <span class="row-val" id="yaw">---</span>
+          <span class="row-unit">deg</span>
+        </span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="bar-yaw"></div></div>
+    </div>
+
+  </div>
+
+  <!-- ── Accel + Gyro ───────────────────────────── -->
+  <div class="grid-2">
+
+    <div class="card c-orange">
+      <div class="card-label">Accelerometer</div>
+      <div class="row">
+        <span class="row-key">X</span>
+        <span><span class="row-val" id="accX">---</span><span class="row-unit">g</span></span>
+      </div>
+      <div class="row">
+        <span class="row-key">Y</span>
+        <span><span class="row-val" id="accY">---</span><span class="row-unit">g</span></span>
+      </div>
+      <div class="row">
+        <span class="row-key">Z</span>
+        <span><span class="row-val" id="accZ">---</span><span class="row-unit">g</span></span>
+      </div>
+    </div>
+
+    <div class="card c-green">
+      <div class="card-label">Gyroscope</div>
+      <div class="row">
+        <span class="row-key">X</span>
+        <span><span class="row-val" id="gyroX">---</span><span class="row-unit">°/s</span></span>
+      </div>
+      <div class="row">
+        <span class="row-key">Y</span>
+        <span><span class="row-val" id="gyroY">---</span><span class="row-unit">°/s</span></span>
+      </div>
+      <div class="row">
+        <span class="row-key">Z</span>
+        <span><span class="row-val" id="gyroZ">---</span><span class="row-unit">°/s</span></span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Stats bar ──────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-key">TEMP</span>     <span class="stat-val"><span id="temp">--</span> °C</span></div>
+    <div class="stat"><span class="stat-key">SEQ</span>      <span class="stat-val" id="seq">--</span></div>
+    <div class="stat"><span class="stat-key">PACKETS</span>  <span class="stat-val" id="packets">0</span></div>
+    <div class="stat"><span class="stat-key">RATE</span>     <span class="stat-val"><span id="rate">0</span> Hz</span></div>
+    <div class="stat"><span class="stat-key">LAST UPDATE</span><span class="stat-val" id="last-update">--</span></div>
+    <div class="stat"><span class="stat-key">PORT</span>     <span class="stat-val" id="port-info">--</span></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
